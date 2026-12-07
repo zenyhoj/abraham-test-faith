@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When God Asks Us to Let Go</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #faf7f0;
+    --panel: #f1e9dd;
+    --ink: #28231e;
+    --muted: #5f554a;
+    --accent: #793e2c;
+    --line: #d8cbbb;
+    --script-size: 1.25rem;
+    --toolbar-height: 8rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --paper: #201b18;
+      --panel: #302721;
+      --ink: #f5e9dc;
+      --muted: #d1bfb0;
+      --accent: #f3b79c;
+      --line: #5c4a3e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #201b18;
+    --panel: #302721;
+    --ink: #f5e9dc;
+    --muted: #d1bfb0;
+    --accent: #f3b79c;
+    --line: #5c4a3e;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--toolbar-height) + 1rem); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; z-index: 3; top: .5rem; left: 1rem; background: var(--paper); padding: .75rem; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .toolbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    max-width: 61rem;
+    padding: .55rem clamp(.75rem, 3vw, 1.5rem);
+    margin: auto;
+  }
+  .editions, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .editions a, button, select {
+    min-height: 44px;
+    border-radius: .4rem;
+    padding: .42rem .65rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--paper);
+    font: 600 .875rem/1.25 system-ui, sans-serif;
+  }
+  .editions a { display: inline-flex; align-items: center; text-decoration: none; }
+  .editions a[aria-current], button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel); }
+  button, select { cursor: pointer; }
+  button { min-width: 44px; }
+  button:disabled { opacity: .55; cursor: default; }
+  .jump { flex: 1 1 12rem; min-width: 0; }
+  .jump select { width: 100%; }
+  main { max-width: 51rem; margin: auto; padding: 0 clamp(1rem, 4vw, 2.25rem) 6rem; }
+  article { font: var(--script-size)/1.58 Georgia, serif; overflow-wrap: anywhere; }
+  .hero { padding: clamp(2rem, 6vw, 4.5rem) 0 1.8rem; border-bottom: 1px solid var(--line); }
+  .reference, .scripture-title { color: var(--accent); font: 700 .85em/1.4 system-ui, sans-serif; }
+  h1, h2, h3, h4, p, blockquote, figure { margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw + .5rem, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: .4em 0 .18em; }
+  h2 { font-size: 1.65em; line-height: 1.14; letter-spacing: -.025em; }
+  h3 { color: var(--accent); font: 700 1.03em/1.3 system-ui, sans-serif; margin: 1.8em 0 .55em; }
+  h4 { font-size: 1em; margin: 1em 0 .4em; }
+  .subtitle { color: var(--muted); font-size: 1.1em; line-height: 1.32; margin-top: .4em; }
+  .metadata { margin-top: 1.25em; font-size: .94em; }
+  .metadata p + p { margin-top: .5em; }
+  .outline { margin-top: 1.35em; }
+  .outline p { font: 700 .8em/1.3 system-ui, sans-serif; }
+  .outline ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .4rem 0 0; }
+  .outline a { display: inline-flex; align-items: center; min-height: 44px; font: 650 .8em/1.3 system-ui, sans-serif; }
+  .timing { margin-top: 1.1em; border: 1px solid var(--line); border-radius: .45rem; padding: .45em .85em; }
+  .timing summary { color: var(--accent); cursor: pointer; padding: .45em 0; }
+  .timing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3em .65em; margin: .5em 0; }
+  .timing dd { margin: 0; text-align: end; }
+  .timing p { color: var(--muted); font-size: .9em; margin-bottom: .45em; }
+  .sermon-section { padding-top: clamp(1.8rem, 5vw, 3.25rem); }
+  .sermon-section + .sermon-section { margin-top: 2.4em; border-top: 1px solid var(--line); }
+  .section-heading { margin-bottom: .95em; }
+  .sermon-section:focus-visible { outline: none; }
+  .sermon-section:focus-visible .section-heading h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .15em; }
+  .sermon-section > p + p { margin-top: .7em; }
+  figure, .one-liners, .transition, table { margin: 1em 0; }
+  figure, .transition, .reflection { padding: .75em .9em; background: var(--panel); border-inline-start: 3px solid var(--accent); }
+  figure blockquote { margin-top: .35em; }
+  blockquote p + p { margin-top: .5em; }
+  .one-liners { padding-inline-start: 1.35em; }
+  .one-liners li + li { margin-top: .35em; }
+  .transition { color: var(--muted); }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9em; }
+  th, td { padding: .55em .6em; border: 1px solid var(--line); vertical-align: top; text-align: start; }
+  thead, tbody th { background: var(--panel); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 42rem) {
+    .toolbar-inner { justify-content: space-between; column-gap: .4rem; }
+    .jump { flex-basis: 100%; }
+  }
+  @media (max-width: 22rem) {
+    .timing dl { grid-template-columns: 1fr; }
+    .timing dd { text-align: start; color: var(--muted); }
+  }
+  @media print {
+    .toolbar, .outline, .skip { display: none !important; }
+    main { max-width: none; padding: 0; }
+    article { font-size: 12pt; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    figure, tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#sermon">Skip to sermon</a>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <nav class="editions" aria-label="Sermon version">
+      <a href="#v2" data-version="v2">Version 2</a>
+      <a href="#original" data-version="original">Original</a>
+    </nav>
+    <div class="controls" hidden>
+      <button type="button" id="smaller" aria-label="Decrease sermon text size">A−</button>
+      <button type="button" id="larger" aria-label="Increase sermon text size">A+</button>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">Dark</button>
+    </div>
+    <label class="jump" hidden>
+      <span class="sr-only">Jump to a sermon section</span>
+      <select id="jump">
+        <option value="">Jump to section…</option>
+        <option value="opening">Opening illustration</option>
+        <option value="tested">I. Faith Must Be Tested</option>
+        <option value="surrender">II. Faith Must Surrender</option>
+        <option value="obey">III. Faith Must Obey</option>
+        <option value="conclusion">Conclusion</option>
+        <option value="closing">Closing reflection</option>
+      </select>
+    </label>
+  </div>
+</header>
+<main id="sermon" tabindex="-1">
+<article id="v2" tabindex="-1" aria-labelledby="v2-title">
+<header class="hero">
+<p class="reference">Genesis 22:1–3 (KJV)</p>
+<h1 id="v2-title">When God Asks Us to Let Go</h1>
+<p class="subtitle">Trusting God in Times of Testing</p>
+<div class="metadata"><p><strong>Theme:</strong> Testing, surrender, and obedience.</p><p><strong>Central Truth:</strong> Genuine faith trusts God&#x27;s purpose, surrenders to His will, and continues in obedience.</p></div>
+<nav class="outline" aria-label="Sermon outline"><p>Sermon outline</p><ul>
+<li><a href="#v2-opening">Opening illustration</a></li>
+<li><a href="#v2-tested">I. Faith Must Be Tested</a></li>
+<li><a href="#v2-surrender">II. Faith Must Surrender</a></li>
+<li><a href="#v2-obey">III. Faith Must Obey</a></li>
+<li><a href="#v2-conclusion">Conclusion</a></li>
+<li><a href="#v2-closing">Closing reflection</a></li>
+</ul></nav>
+<details class="timing"><summary>Suggested sermon duration (50 minutes)</summary><dl>
+<dt>Opening illustration and Scripture reading</dt><dd>7 min</dd>
+<dt>I. Faith Must Be Tested</dt><dd>12 min</dd>
+<dt>II. Faith Must Surrender</dt><dd>12 min</dd>
+<dt>III. Faith Must Obey</dt><dd>14 min</dd>
+<dt>Conclusion and reflection</dt><dd>5 min</dd>
+<dt><strong>Estimated total</strong></dt><dd><strong>50 minutes</strong></dd>
+</dl><p>Includes Scripture reading, natural pauses, illustrations, and application.</p></details>
+</header>
+<section class="sermon-section" id="v2-opening" tabindex="-1" aria-labelledby="v2-opening-heading">
+<header class="section-heading"><h2 id="v2-opening-heading">OPENING ILLUSTRATION</h2>
+<p class="subtitle">The Hard Truth About Letting Go</p>
+</header>
+<p>One of the hardest lessons we learn in life is how to let go.</p>
+<p>From childhood to adulthood, life involves a series of changes and transitions.</p>
+<p>A parent learns to let a child become independent. An employee eventually retires from a career that has become part of his identity. A family may have to leave a home filled with wonderful memories.</p>
+<p>Even when we know that change is part of life, accepting it is not always easy.</p>
+<p>There are three things that we often find difficult to let go of:</p>
+<table><thead><tr><th scope="col"><strong>Three things</strong></th><th scope="col"><strong>Reason</strong></th></tr></thead><tbody>
+<tr><th scope="row"><strong>People</strong></th><td>Because of our affection.</td></tr>
+<tr><th scope="row"><strong>Possessions</strong></th><td>Because of our attachment.</td></tr>
+<tr><th scope="row"><strong>Position</strong></th><td>Because of our ambition.</td></tr>
+</tbody></table>
+<p>People give us companionship and guidance. Possessions give us comfort and security. Positions give us recognition and a sense of purpose.</p>
+<p>These are not necessarily bad things. They can be wonderful blessings from God.</p>
+<p>But the hard truth is that earthly blessings are not permanent.</p>
+<p><strong>We are called to receive God&#x27;s blessings with grateful hearts and hold them with open hands.</strong></p>
+<p>Sometimes, letting go is our choice. At other times, circumstances beyond our control require us to accept changes we never desired.</p>
+<p>As a church, we are presently experiencing a difficult season. We are thankful for the life and ministry of our beloved pastor, and we continue to pray for his family and for one another.</p>
+<p>We do not need to pretend that everything is easy.</p>
+<p>Even our Lord Jesus Christ wept.</p>
+<p>But amid our sorrow, we can find comfort in knowing that our God remains faithful.</p>
+<p>In Genesis 22, Abraham faced a test involving someone exceedingly precious to him. Through his experience, we learn how genuine faith responds when life becomes difficult to understand.</p>
+</section>
+<section class="sermon-section" id="v2-tested" tabindex="-1" aria-labelledby="v2-tested-heading">
+<header class="section-heading"><h2 id="v2-tested-heading">I. FAITH MUST BE TESTED</h2>
+<p class="subtitle">Trust God&#x27;s Purpose Even When You Cannot Understand His Plan</p>
+</header>
+<figure><figcaption class="scripture-title"><strong>Genesis 22:1</strong></figcaption><blockquote>
+<p>And it came to pass after these things, that God did tempt Abraham, and said unto him, Abraham: and he said, Behold, here I am.</p>
+</blockquote></figure>
+<h3><strong>Exposition</strong></h3>
+<p><strong>&quot;After these things...&quot;</strong></p>
+<p>Abraham had already experienced God&#x27;s blessings, protection, and provision.</p>
+<p>He had waited approximately 25 years for the fulfillment of God&#x27;s promise concerning Isaac.</p>
+<p>Yet after experiencing great blessings, Abraham encountered another great test.</p>
+<p>Previous blessings do not exempt us from future trials.</p>
+<p><strong>&quot;God did tempt Abraham...&quot;</strong></p>
+<p>The Hebrew word <em>nasah</em> means to test, try, or prove.</p>
+<p>God was not enticing Abraham to sin. He was testing his faith.</p>
+<p>God already knew Abraham&#x27;s heart, but the test would demonstrate the reality of his faith.</p>
+<p><strong>&quot;Behold, here I am.&quot;</strong></p>
+<p>Before Abraham knew what God would require, he made himself available.</p>
+<p>He was willing to listen even before he understood what lay ahead.</p>
+<h3><strong>Illustration: Gold in the Furnace</strong></h3>
+<p>A goldsmith places gold into intense heat, not to destroy it but to remove impurities.</p>
+<p>The purpose of the fire is refinement.</p>
+<p>Similarly, God can use trials to deepen our faith, strengthen our endurance, and increase our dependence upon Him.</p>
+<p>We may not understand the process, but we can trust the wisdom of our God.</p>
+<h3><strong>One-Liners</strong></h3>
+<ul class="one-liners">
+<li><strong>God&#x27;s testing is not God&#x27;s rejection.</strong></li>
+<li>Faith is professed in comfort but proven in difficulty.</li>
+<li>A trial may shake our circumstances, but it cannot shake God&#x27;s character.</li>
+<li>The absence of an explanation does not mean the absence of God.</li>
+<li>Tears in our eyes do not mean the absence of faith in our hearts.</li>
+</ul>
+<h3><strong>Supporting Scriptures</strong></h3>
+<figure><figcaption class="scripture-title"><strong>1 Peter 1:7</strong></figcaption><blockquote>
+<p>That the trial of your faith, being much more precious than of gold that perisheth, though it be tried with fire, might be found unto praise and honour and glory at the appearing of Jesus Christ:</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>James 1:3</strong></figcaption><blockquote>
+<p>Knowing this, that the trying of your faith worketh patience.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>Job 23:10</strong></figcaption><blockquote>
+<p>But he knoweth the way that I take: when he hath tried me, I shall come forth as gold.</p>
+</blockquote></figure>
+<h3><strong>Application</strong></h3>
+<p>Brethren, we may not understand everything God has allowed in our lives and in our congregation.</p>
+<p>We do not know all His purposes.</p>
+<p>But we know His character.</p>
+<p>He remains sovereign, wise, loving, and faithful.</p>
+<p>Rather than allowing uncertainty to separate us, may this season draw us closer to God and closer to one another.</p>
+<p class="transition"><strong>Transition:</strong> The testing of Abraham&#x27;s faith involved something particularly difficult—the surrender of what was precious to him.</p>
+</section>
+<section class="sermon-section" id="v2-surrender" tabindex="-1" aria-labelledby="v2-surrender-heading">
+<header class="section-heading"><h2 id="v2-surrender-heading">II. FAITH MUST SURRENDER</h2>
+<p class="subtitle">Love the Giver More Than the Gift</p>
+</header>
+<figure><figcaption class="scripture-title"><strong>Genesis 22:2</strong></figcaption><blockquote>
+<p>And he said, Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of.</p>
+</blockquote></figure>
+<h3><strong>Exposition</strong></h3>
+<p>Notice how God describes Isaac.</p>
+<table><thead><tr><th scope="col"><strong>Expression</strong></th><th scope="col"><strong>Significance</strong></th></tr></thead><tbody>
+<tr><th scope="row">Thy son</th><td>Relationship</td></tr>
+<tr><th scope="row">Thine only son</th><td>Uniqueness</td></tr>
+<tr><th scope="row">Isaac</th><td>God&#x27;s promise</td></tr>
+<tr><th scope="row">Whom thou lovest</th><td>Affection</td></tr>
+</tbody></table>
+<p>Isaac represented not only someone Abraham loved but also the future that God had promised him.</p>
+<p>There appeared to be a contradiction between God&#x27;s promise and God&#x27;s command.</p>
+<p>God promised descendants through Isaac, yet God commanded Abraham to offer Isaac.</p>
+<p>Hebrews 11:19 explains that Abraham believed God was able even to raise Isaac from the dead.</p>
+<p>Abraham did not understand how God would fulfill His promise, but he trusted that God would remain faithful.</p>
+<p>This was a unique test in Scripture, and God ultimately prevented Isaac&#x27;s death. Our application is not to harm or deliberately give up the people we love, but to recognize that God alone deserves our ultimate trust.</p>
+<h3><strong>Illustration: The Open Hand</strong></h3>
+<p>Imagine holding something precious in your hand.</p>
+<p>A closed hand represents our desire to possess and control.</p>
+<p>An open hand represents our willingness to entrust what we treasure to God.</p>
+<p>An open hand does not mean that we love less. It means that we recognize the sovereignty of God over our lives.</p>
+<p>We can love people deeply, enjoy our possessions gratefully, and fulfill our positions faithfully without making them the ultimate foundation of our hope.</p>
+<h3><strong>One-Liners</strong></h3>
+<ul class="one-liners">
+<li><strong>Love the Giver more than the gift.</strong></li>
+<li>What God places in our hands must never take His place in our hearts.</li>
+<li>Letting go does not mean forgetting.</li>
+<li>Earthly blessings may change, but God&#x27;s faithfulness remains.</li>
+<li>Faith surrenders what it cannot control to the God who is in control.</li>
+</ul>
+<h3><strong>Supporting Scriptures</strong></h3>
+<figure><figcaption class="scripture-title"><strong>Job 1:21</strong></figcaption><blockquote>
+<p>And said, Naked came I out of my mother&#x27;s womb, and naked shall I return thither: the LORD gave, and the LORD hath taken away; blessed be the name of the LORD.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>Psalm 73:26</strong></figcaption><blockquote>
+<p>My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>Hebrews 13:8</strong></figcaption><blockquote>
+<p>Jesus Christ the same yesterday, and to day, and for ever.</p>
+</blockquote></figure>
+<h3><strong>Application</strong></h3>
+<p>Our beloved pastor was a blessing to this congregation. We thank God for his faithful labor and the biblical truths he taught us.</p>
+<p>Let us treasure those memories and continue to comfort his family.</p>
+<p>At the same time, let us remember that Jesus Christ remains the Head of our church.</p>
+<p>Our pastor taught us God&#x27;s Word, and that Word remains.</p>
+<p>Our pastor shepherded Christ&#x27;s flock, and that flock still belongs to Christ.</p>
+<p>Our hope for the future rests in the same Saviour whom our pastor faithfully proclaimed.</p>
+<p><strong>We can cherish the blessings of yesterday while trusting God with the uncertainties of tomorrow.</strong></p>
+<p class="transition"><strong>Transition:</strong> Genuine surrender is not passive resignation. It produces a willingness to obey God.</p>
+</section>
+<section class="sermon-section" id="v2-obey" tabindex="-1" aria-labelledby="v2-obey-heading">
+<header class="section-heading"><h2 id="v2-obey-heading">III. FAITH MUST OBEY</h2>
+<p class="subtitle">Continue God&#x27;s Work Even When the Future Is Uncertain</p>
+</header>
+<figure><figcaption class="scripture-title"><strong>Genesis 22:3</strong></figcaption><blockquote>
+<p>And Abraham rose up early in the morning, and saddled his ass, and took two of his young men with him, and Isaac his son, and clave the wood for the burnt offering, and rose up, and went unto the place of which God had told him.</p>
+</blockquote></figure>
+<h3><strong>Exposition</strong></h3>
+<p>Notice the progression of Abraham&#x27;s response.</p>
+<table><thead><tr><th scope="col"><strong>Verse</strong></th><th scope="col"><strong>Response</strong></th></tr></thead><tbody>
+<tr><th scope="row">Verse 1</th><td>Abraham listened.</td></tr>
+<tr><th scope="row">Verse 2</th><td>Abraham received God&#x27;s command.</td></tr>
+<tr><th scope="row">Verse 3</th><td>Abraham acted.</td></tr>
+</tbody></table>
+<p>Verse 3 is filled with action.</p>
+<p>Abraham rose up, saddled his ass, took his companions, prepared the wood, and went.</p>
+<p>His faith was not merely expressed through words. It was demonstrated through obedience.</p>
+<p>Abraham did not have all the answers, but he knew what God had commanded.</p>
+<p>Remember that Abraham&#x27;s obedience did not earn his salvation. According to Genesis 15:6, he had already been counted righteous through faith.</p>
+<p>His obedience was the evidence of his faith.</p>
+<p><strong>We are not saved by our obedience, but saving faith produces obedience.</strong></p>
+<h3><strong>Illustration: A Flashlight on a Dark Road</strong></h3>
+<p>When walking along a dark road with a flashlight, we cannot see the entire journey.</p>
+<p>We can only see the next few steps.</p>
+<p>But that is enough to begin walking.</p>
+<p>Similarly, God does not always reveal His entire plan for our lives.</p>
+<p>However, through Scripture, He has already revealed how we should live and serve Him today.</p>
+<p>We do not need to know everything about tomorrow to remain faithful today.</p>
+<h3><strong>One-Liners</strong></h3>
+<ul class="one-liners">
+<li><strong>Obedience is faith made visible.</strong></li>
+<li>Faith does not need every answer before taking the next step.</li>
+<li>Not everyone is called to the pulpit, but every believer is called to serve.</li>
+<li>The work of the Lord requires more than our concern; it calls for our commitment.</li>
+<li>Faith asks not only, &quot;Who will do it?&quot; but also, &quot;How can I help?&quot;</li>
+</ul>
+<h3><strong>Supporting Scriptures</strong></h3>
+<figure><figcaption class="scripture-title"><strong>James 2:22</strong></figcaption><blockquote>
+<p>Seest thou how faith wrought with his works, and by works was faith made perfect?</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>1 Peter 4:10</strong></figcaption><blockquote>
+<p>As every man hath received the gift, even so minister the same one to another, as good stewards of the manifold grace of God.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>1 Corinthians 15:58</strong></figcaption><blockquote>
+<p>Therefore, my beloved brethren, be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord.</p>
+</blockquote></figure>
+<h3><strong>Application</strong></h3>
+<p>Brethren, we may feel uncertain about the future of our congregation.</p>
+<p>Many of us may feel unprepared to accept greater responsibilities.</p>
+<p>But while we are prayerfully seeking God&#x27;s direction concerning pastoral leadership, there are things we can already do.</p>
+<p>We can continue praying, gathering for worship, studying God&#x27;s Word, sharing the Gospel, encouraging one another, and supporting the ministry.</p>
+<p>Let us examine our own willingness to serve.</p>
+<table><thead><tr><th scope="col"><strong>Our usual question</strong></th><th scope="col"><strong>A question of commitment</strong></th></tr></thead><tbody>
+<tr><th scope="row">Who will do the work?</th><td>What can I contribute?</td></tr>
+<tr><th scope="row">Who will make the sacrifice?</th><td>What am I willing to sacrifice?</td></tr>
+<tr><th scope="row">Who will commit?</th><td>Where can I commit myself?</td></tr>
+</tbody></table>
+<p>We must not hastily appoint someone to pastoral leadership simply because there is a vacancy. We must continue to uphold the biblical qualifications found in 1 Timothy 3 and Titus 1.</p>
+<p>But every member can begin serving according to the grace and abilities God has given.</p>
+<p>We do not have to carry the entire responsibility individually. We can carry our respective responsibilities together.</p>
+<p>Let our service be motivated not by guilt or pressure but by our love for Christ.</p>
+<p><strong>Our responsibility is faithfulness. The outcome belongs to God.</strong></p>
+</section>
+<section class="sermon-section" id="v2-conclusion" tabindex="-1" aria-labelledby="v2-conclusion-heading">
+<header class="section-heading"><h2 id="v2-conclusion-heading">CONCLUSION</h2>
+<p class="subtitle">The God Who Tests Is the God Who Provides</p>
+</header>
+<p>Genesis 22 begins with a test, but it ends with a demonstration of God&#x27;s faithfulness.</p>
+<p>Abraham began his journey without seeing God&#x27;s provision.</p>
+<p>Yet God provided a ram to be offered in Isaac&#x27;s place.</p>
+<p>This points us toward the greatest provision God has ever given—the Lord Jesus Christ.</p>
+<figure><figcaption class="scripture-title"><strong>Romans 8:32</strong></figcaption><blockquote>
+<p>He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things?</p>
+</blockquote></figure>
+<p>Isaac was spared because God provided a substitute.</p>
+<p>Jesus Christ willingly became the substitute for sinners.</p>
+<p>Our confidence in God rests not in the absence of earthly suffering but in the certainty of His redeeming love.</p>
+<p><strong>Brethren, we may not know what the future holds for our congregation.</strong></p>
+<p>But Christ remains our Chief Shepherd.</p>
+<p>His Word remains sufficient. His grace remains available. His promises remain trustworthy.</p>
+<p>Let us remember these three truths:</p>
+<p><strong>I. FAITH MUST BE TESTED</strong><strong> - </strong>Trusting God&#x27;s purpose.</p>
+<p><strong>II. FAITH MUST SURRENDER</strong><strong> - </strong>Submit to God&#x27;s will.</p>
+<p><strong>III. FAITH MUST OBEY</strong><strong> – </strong>Continue in God&#x27;s work.</p>
+<p>Let us honor the past with gratitude, face the present with faith, and approach the future with commitment.</p>
+<p>Let us give one another time to grieve, strength to endure, and encouragement to serve.</p>
+<p>By God&#x27;s grace, may we continue to grow together as a congregation that loves Christ and remains faithful to His Word.</p>
+</section>
+<section class="sermon-section" id="v2-closing" tabindex="-1" aria-labelledby="v2-closing-heading">
+<header class="section-heading"><h2 id="v2-closing-heading">IN CLOSING,</h2>
+</header>
+<p class="reflection"><strong>In this season of testing and uncertainty, are we willing to move beyond simply asking what God will do for us, and humbly offer ourselves for His service, saying as Abraham did, “Behold, here I am”?</strong></p>
+</section>
+</article>
+<article id="original" tabindex="-1" aria-labelledby="original-title">
+<header class="hero">
+<p class="reference">Genesis 22:1–3 (KJV)</p>
+<h1 id="original-title">When God Asks Us to Let Go</h1>
+<p class="subtitle">Trusting God When Our Faith Is Put to the Test</p>
+
+<nav class="outline" aria-label="Sermon outline"><p>Sermon outline</p><ul>
+<li><a href="#original-opening">Opening illustration</a></li>
+<li><a href="#original-tested">I. Faith Must Be Tested</a></li>
+<li><a href="#original-surrender">II. Faith Must Surrender</a></li>
+<li><a href="#original-obey">III. Faith Must Obey</a></li>
+<li><a href="#original-conclusion">Conclusion</a></li>
+<li><a href="#original-closing">Closing reflection</a></li>
+</ul></nav>
+</header>
+<section class="sermon-section" id="original-opening" tabindex="-1" aria-labelledby="original-opening-heading">
+<header class="section-heading"><h2 id="original-opening-heading">OPENING ILLUSTRATION</h2>
+<p class="subtitle">The Hard Truth About Letting Go</p>
+</header>
+<p>One of the hardest lessons in life is learning how to let go.</p>
+<p>Imagine a family returning home after the burial of a loved one. Everything in the house remains familiar. The clothes are still there. The photographs are still hanging on the wall. The chair where that person used to sit is still in its place.</p>
+<p>Everything seems the same, except that someone precious is no longer there.</p>
+<p>We wish we could turn back time. We wish we could hear that familiar voice again. But life confronts us with a painful reality: there are things we cannot keep forever, no matter how much we love them.</p>
+<p>Generally, there are three things that are difficult for us to let go of.</p>
+<table><thead><tr><th scope="col"><strong>Things</strong></th><th scope="col"><strong>Why they are difficult to let go</strong></th></tr></thead><tbody>
+<tr><th scope="row"><strong>People</strong></th><td>Because they give us love, companionship, guidance, and emotional security.</td></tr>
+<tr><th scope="row"><strong>Possessions</strong></th><td>Because they give us comfort, convenience, and financial security.</td></tr>
+<tr><th scope="row"><strong>Position</strong></th><td>Because it gives us recognition, influence, identity, and a sense of importance.</td></tr>
+</tbody></table>
+<p>We struggle to let go of people because of our <strong>affection</strong>.</p>
+<p>We struggle to let go of possessions because of our <strong>attachment</strong>.</p>
+<p>We struggle to let go of position because of our <strong>ambition</strong>.</p>
+<p>These things are not necessarily sinful. They may be blessings from God. However, we must remember that none of them is permanent.</p>
+<p><strong>The hard truth about life is that we cannot always keep what we love, but we can always trust the God who loves us.</strong></p>
+<p>Sometimes we willingly surrender something. Sometimes circumstances beyond our control take something precious away from us.</p>
+<p>As a congregation, we are experiencing this painful reality. We have lost our beloved pastor. We miss his presence, his preaching, his guidance, and his leadership.</p>
+<p>We never imagined that we would face this situation so soon. Many of us feel unprepared for the responsibilities that lie ahead.</p>
+<p>Yet even in our sorrow, we must remember that God&#x27;s character has not changed.</p>
+<p>In Genesis 22, Abraham faced one of the greatest tests of his life. God commanded him to surrender something exceedingly precious—the son for whom he had waited for many years.</p>
+<p>Abraham&#x27;s experience teaches us three important truths about genuine faith.</p>
+</section>
+<section class="sermon-section" id="original-tested" tabindex="-1" aria-labelledby="original-tested-heading">
+<header class="section-heading"><h2 id="original-tested-heading">I. FAITH MUST BE TESTED</h2>
+<p class="subtitle">Trust God&#x27;s Purpose Even When You Cannot Understand His Plan</p>
+</header>
+<figure><figcaption class="scripture-title"><strong>Genesis 22:1</strong></figcaption><blockquote>
+<p>And it came to pass after these things, that God did tempt Abraham, and said unto him, Abraham: and he said, Behold, here I am.</p>
+</blockquote></figure>
+<h3><strong>A. Exposition of the Text</strong></h3>
+<p><strong>&quot;And it came to pass after these things...&quot;</strong></p>
+<p>This opening statement connects Abraham&#x27;s present test with his previous experiences with God.</p>
+<p>Before Genesis 22, Abraham had already experienced God&#x27;s calling, protection, provision, and fulfillment of His promise.</p>
+<p>He had waited approximately 25 years for the birth of Isaac.</p>
+<p>After many years of waiting, Isaac finally arrived. Perhaps Abraham&#x27;s future appeared secure.</p>
+<p>But after experiencing tremendous blessings, Abraham encountered another tremendous test.</p>
+<p>This teaches us that previous blessings do not exempt us from future trials.</p>
+<p>Being a faithful Christian does not mean that we will never experience pain, disappointment, sickness, or the death of someone we love.</p>
+<p><strong>&quot;That God did tempt Abraham...&quot;</strong></p>
+<p>The Hebrew word translated as <em>tempt</em> is <em>nasah</em>, which means to test, try, or prove.</p>
+<p>God was not tempting Abraham to commit evil. God was testing his faith.</p>
+<p>God already knew Abraham&#x27;s heart. The test demonstrated the reality of Abraham&#x27;s faith through his response.</p>
+<p>There is a difference between temptation toward sin and divine testing.</p>
+<table><thead><tr><th scope="col"><strong>Temptation toward sin</strong></th><th scope="col"><strong>Divine testing</strong></th></tr></thead><tbody>
+<tr><th scope="row">Entices us to disobey God.</th><td>Calls us to trust and obey God.</td></tr>
+<tr><th scope="row">Appeals to sinful desires.</th><td>Reveals the condition of our faith.</td></tr>
+<tr><th scope="row">Leads toward spiritual destruction.</th><td>Can produce spiritual maturity.</td></tr>
+</tbody></table>
+<p>God&#x27;s testing is not evidence that He has stopped loving His people.</p>
+<p><strong>&quot;Abraham: and he said, Behold, here I am.&quot;</strong></p>
+<p>Notice that Abraham made himself available before he knew what God would require.</p>
+<p>He did not yet know the nature of the test, but he was ready to listen.</p>
+<p>The words <em>&quot;Behold, here I am&quot;</em> express a heart of attentiveness, willingness, and surrender.</p>
+<h3><strong>B. Illustration: Gold in the Furnace</strong></h3>
+<p>A goldsmith places gold into a furnace to separate it from impurities.</p>
+<p>The heat is uncomfortable to imagine, but the purpose of the process is refinement rather than destruction.</p>
+<p>The goldsmith knows what he is doing, even though the gold has no understanding of the process.</p>
+<p>In the same way, God can use difficult experiences to expose our weaknesses, deepen our dependence upon Him, and strengthen our faith.</p>
+<p>We may not understand why God has allowed a particular trial, but we can trust the wisdom of the One who governs our lives.</p>
+<h3><strong>C. Memorable One-Liners</strong></h3>
+<ul class="one-liners">
+<li><strong>God&#x27;s testing is not God&#x27;s rejection.</strong></li>
+<li>Faith is easy to profess in comfort but is proven in difficulty.</li>
+<li>A trial may shake our circumstances, but it cannot shake God&#x27;s character.</li>
+<li>The absence of an explanation does not mean the absence of God.</li>
+<li>God&#x27;s faithfulness is not measured by the comfort of our circumstances.</li>
+</ul>
+<h3><strong>D. Supporting Scriptures</strong></h3>
+<figure><figcaption class="scripture-title"><strong>1 Peter 1:7 — Faith refined through trials</strong></figcaption><blockquote>
+<p>That the trial of your faith, being much more precious than of gold that perisheth, though it be tried with fire, might be found unto praise and honour and glory at the appearing of Jesus Christ:</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>James 1:3 — Faith produces endurance</strong></figcaption><blockquote>
+<p>Knowing this, that the trying of your faith worketh patience.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>Job 23:10 — Confidence in God&#x27;s purpose</strong></figcaption><blockquote>
+<p>But he knoweth the way that I take: when he hath tried me, I shall come forth as gold.</p>
+</blockquote></figure>
+<h3><strong>E. Application to Our Congregation</strong></h3>
+<p>Brethren, perhaps we are asking why God allowed our pastor to be taken from us when we still needed his leadership.</p>
+<p>Why now? Why when nobody seems prepared to take his place? Why when there are still so many things that need to be accomplished?</p>
+<p>We do not have all the answers, and we should not pretend to know the specific reasons behind God&#x27;s providence.</p>
+<p>However, we know that God remains sovereign, wise, and good.</p>
+<p>Our present sorrow can become a season in which our faith grows deeper, our unity becomes stronger, and our dependence upon God becomes greater.</p>
+<p>We are allowed to weep. We are allowed to mourn. Faith does not require us to deny our pain.</p>
+<p><strong>We can have tears in our eyes and still have faith in our hearts.</strong></p>
+<p class="transition"><strong>Transition:</strong> God did not merely test Abraham&#x27;s endurance. He tested his willingness to surrender what was most precious to him.</p>
+</section>
+<section class="sermon-section" id="original-surrender" tabindex="-1" aria-labelledby="original-surrender-heading">
+<header class="section-heading"><h2 id="original-surrender-heading">II. FAITH MUST SURRENDER</h2>
+<p class="subtitle">Love the Giver More Than the Gift</p>
+</header>
+<figure><figcaption class="scripture-title"><strong>Genesis 22:2</strong></figcaption><blockquote>
+<p>And he said, Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of.</p>
+</blockquote></figure>
+<h3><strong>A. Exposition of the Text</strong></h3>
+<p>Notice how God progressively describes Isaac.</p>
+<table><thead><tr><th scope="col"><strong>Expression</strong></th><th scope="col"><strong>Significance</strong></th></tr></thead><tbody>
+<tr><th scope="row"><strong>Thy son</strong></th><td>Abraham&#x27;s relationship.</td></tr>
+<tr><th scope="row"><strong>Thine only son</strong></th><td>Isaac&#x27;s unique position as the promised heir.</td></tr>
+<tr><th scope="row"><strong>Isaac</strong></th><td>The fulfillment of God&#x27;s promise.</td></tr>
+<tr><th scope="row"><strong>Whom thou </strong><strong>lovest</strong></th><td>Abraham&#x27;s deepest affection.</td></tr>
+</tbody></table>
+<p>Every expression emphasizes how precious Isaac was to Abraham.</p>
+<p>Isaac was more than a beloved child. He represented Abraham&#x27;s future, his descendants, and the fulfillment of God&#x27;s covenant promise.</p>
+<p>Abraham was being asked to surrender not only someone he loved but also the future he had envisioned.</p>
+<p>Notice also the apparent conflict between God&#x27;s promise and God&#x27;s command.</p>
+<p>God had promised that Abraham&#x27;s descendants would come through Isaac. Yet God commanded Abraham to offer Isaac.</p>
+<p>How could Abraham reconcile these two things?</p>
+<p>According to Hebrews 11:19, Abraham believed that God was able even to raise Isaac from the dead.</p>
+<p>Abraham did not know how God would fulfill His promise, but he knew that God was incapable of being unfaithful.</p>
+<p>His confidence rested in the character of God.</p>
+<p>The issue was not whether Abraham should love Isaac. Loving Isaac was right and natural.</p>
+<p>The issue was whether Abraham&#x27;s love for Isaac would take precedence over his devotion to God.</p>
+<p>This was a unique biblical test, and God ultimately prevented Isaac&#x27;s death. It is not a command for believers to harm others or deliberately destroy the blessings God has entrusted to them.</p>
+<p>For us, the principle is that no earthly blessing should occupy the place that belongs exclusively to God.</p>
+<h3><strong>B. Illustration: The Open and Closed Hand</strong></h3>
+<p>Imagine holding something precious in your hand.</p>
+<p>When you close your hand tightly, you are determined not to lose it. You want to maintain control over it.</p>
+<p>But when you open your hand, you acknowledge that what you possess is not ultimately yours to control.</p>
+<p>God calls us to receive His blessings with grateful but open hands.</p>
+<p>An open hand does not mean that we do not treasure what God has given. It means that we recognize Him as the rightful Lord over everything we have.</p>
+<p>We can deeply love someone without making that person the ultimate foundation of our hope.</p>
+<p>We can appreciate possessions without allowing them to control our lives.</p>
+<p>We can fulfill a position without allowing it to become our identity.</p>
+<h3><strong>C. Memorable One-Liners</strong></h3>
+<ul class="one-liners">
+<li><strong>Love the Giver more than the gift.</strong></li>
+<li>What God places in our hands must never take His place in our hearts.</li>
+<li>Letting go does not mean loving less; it means trusting God more.</li>
+<li>God&#x27;s gifts may be temporary, but God&#x27;s faithfulness is eternal.</li>
+<li>Faith holds earthly blessings with open hands and eternal promises with a firm grip.</li>
+</ul>
+<h3><strong>D. Supporting Scriptures</strong></h3>
+<figure><figcaption class="scripture-title"><strong>Job 1:21 — Acknowledging God&#x27;s sovereignty</strong></figcaption><blockquote>
+<p>And said, Naked came I out of my mother&#x27;s womb, and naked shall I return thither: the LORD gave, and the LORD hath taken away; blessed be the name of the LORD.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>Psalm 73:25–26 — Finding sufficiency in God</strong></figcaption><blockquote>
+<p>Whom have I in heaven but thee? and there is none upon earth that I desire beside thee.</p>
+<p>My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>Matthew 10:37 — Giving Christ the highest place</strong></figcaption><blockquote>
+<p>He that loveth father or mother more than me is not worthy of me: and he that loveth son or daughter more than me is not worthy of me.</p>
+</blockquote></figure>
+<h3><strong>E. Application to Our Congregation</strong></h3>
+<p>Our beloved pastor was a precious gift from God.</p>
+<p>Through his ministry, we received spiritual nourishment, encouragement, correction, guidance, and instruction.</p>
+<p>We thank God for every sermon he preached, every prayer he offered, and every sacrifice he made for this congregation.</p>
+<p>But we must remember the difference between the instrument and the source.</p>
+<p>Our pastor preached the Word, but the Word belongs to God.</p>
+<p>Our pastor shepherded the congregation, but the congregation belongs to Christ.</p>
+<p>Our pastor served the ministry, but the ministry belongs to the Lord.</p>
+<p>Our pastor was an under-shepherd, but Jesus Christ remains our Chief Shepherd.</p>
+<p>We do not honor our pastor by pretending that his absence does not hurt. Neither do we honor him by abandoning the biblical truths he faithfully taught us.</p>
+<p>We honor his faithful ministry by continuing to follow the Christ whom he proclaimed.</p>
+<p>Letting go does not mean forgetting.</p>
+<p>Letting go means accepting what we cannot change while entrusting our future to the Lord.</p>
+<p><strong>We have lost a faithful servant of God, but we have not lost the God whom he faithfully served.</strong></p>
+<p class="transition"><strong>Transition:</strong> Genuine surrender is not merely accepting what has happened. It also means being willing to obey God in what comes next.</p>
+</section>
+<section class="sermon-section" id="original-obey" tabindex="-1" aria-labelledby="original-obey-heading">
+<header class="section-heading"><h2 id="original-obey-heading">III. FAITH MUST OBEY</h2>
+<p class="subtitle">Continue God&#x27;s Work Even When the Future Is Uncertain</p>
+</header>
+<figure><figcaption class="scripture-title"><strong>Genesis 22:3</strong></figcaption><blockquote>
+<p>And Abraham rose up early in the morning, and saddled his ass, and took two of his young men with him, and Isaac his son, and clave the wood for the burnt offering, and rose up, and went unto the place of which God had told him.</p>
+</blockquote></figure>
+<h3><strong>A. Exposition of the Text</strong></h3>
+<p>Notice the progression of Abraham&#x27;s faith.</p>
+<p>In verse 1, Abraham was <strong>available</strong>.</p>
+<p>In verse 2, Abraham was called to <strong>surrender</strong>.</p>
+<p>In verse 3, Abraham demonstrated <strong>obedience</strong>.</p>
+<p>Verse 3 contains several action words.</p>
+<table><thead><tr><th scope="col"><strong>Action</strong></th><th scope="col"><strong>Spiritual principle</strong></th></tr></thead><tbody>
+<tr><th scope="row">Rose up early</th><td>Readiness to obey.</td></tr>
+<tr><th scope="row">Saddled his ass</th><td>Preparation for obedience.</td></tr>
+<tr><th scope="row">Took his companions</th><td>Practical action.</td></tr>
+<tr><th scope="row">Clave the wood</th><td>Diligence and commitment.</td></tr>
+<tr><th scope="row">Went unto the place</th><td>Following God&#x27;s direction.</td></tr>
+</tbody></table>
+<p>Abraham&#x27;s faith was not merely a verbal profession. It produced action.</p>
+<p>Scripture does not record Abraham making excuses, negotiating with God, or delaying his journey.</p>
+<p>This does not necessarily mean that Abraham had no emotional struggle. Scripture does not reveal his private feelings.</p>
+<p>But it clearly reveals his obedience.</p>
+<p>Abraham did not need to understand the entire plan of God before taking the next step.</p>
+<p>He simply obeyed what God had revealed.</p>
+<p>From a Reformed Baptist understanding, Abraham&#x27;s obedience did not earn his acceptance before God.</p>
+<p>Genesis 15:6 had already established that Abraham believed God, and it was counted to him for righteousness.</p>
+<p>His obedience in Genesis 22 was the evidence of his faith, not the means of earning salvation.</p>
+<p>We are saved by grace through faith in Christ. Our good works are the fruit of that saving grace.</p>
+<h3><strong>B. Illustration: A Lamp Along a Dark Road</strong></h3>
+<p>Imagine walking along a dark provincial road at night with only a flashlight.</p>
+<p>You cannot see the entire road. You cannot see every turn, every obstacle, or the final destination.</p>
+<p>But the flashlight provides enough light for your next few steps.</p>
+<p>If you insist on seeing the entire road before moving, you may remain standing in the same place all night.</p>
+<p>Sometimes, this is how we approach the Christian life.</p>
+<p>We want God to reveal the entire future before we commit ourselves to serving Him.</p>
+<p>We want assurance that everything will work out before accepting responsibility.</p>
+<p>But God has already given us His Word to guide our present obedience.</p>
+<p>We may not know what tomorrow holds, but we know what faithfulness requires today.</p>
+<h3><strong>C. Memorable One-Liners</strong></h3>
+<ul class="one-liners">
+<li><strong>Obedience is faith made visible.</strong></li>
+<li>We do not need to know the whole plan to obey the next command.</li>
+<li>God&#x27;s work must not stop simply because one of His workers has finished his course.</li>
+<li>Not everyone is called to the pulpit, but every believer is called to serve.</li>
+<li>Faith does not merely say, &quot;Someone should do it&quot;; faith says, &quot;Lord, here I am.&quot;</li>
+</ul>
+<h3><strong>D. Supporting Scriptures</strong></h3>
+<figure><figcaption class="scripture-title"><strong>James 2:22 — Genuine faith produces action</strong></figcaption><blockquote>
+<p>Seest thou how faith wrought with his works, and by works was faith made perfect?</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>1 Peter 4:10 — Every believer has a responsibility</strong></figcaption><blockquote>
+<p>As every man hath received the gift, even so minister the same one to another, as good stewards of the manifold grace of God.</p>
+</blockquote></figure>
+<figure><figcaption class="scripture-title"><strong>1 Corinthians 15:58 — Continue in the Lord&#x27;s work</strong></figcaption><blockquote>
+<p>Therefore, my beloved brethren, be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord.</p>
+</blockquote></figure>
+<h3><strong>E. Application to Our Congregation</strong></h3>
+<p>Brethren, this is where the passage becomes particularly personal to us.</p>
+<p>For many years, perhaps we depended heavily upon our pastor.</p>
+<p>When there was a problem, we approached our pastor.</p>
+<p>When there was an activity, we waited for our pastor.</p>
+<p>When someone needed spiritual encouragement, we expected our pastor to provide it.</p>
+<p>When the ministry needed direction, we looked to our pastor.</p>
+<p>But now, we find ourselves facing responsibilities that we may not have previously considered.</p>
+<p>Many of us feel unprepared. Some may be afraid of commitment. Others may feel that someone more capable should step forward.</p>
+<p>However, while not everyone is called or qualified to become a pastor, every member has a responsibility in the body of Christ.</p>
+<table><thead><tr><th scope="col"><strong>Instead of asking...</strong></th><th scope="col"><strong>Let us begin asking...</strong></th></tr></thead><tbody>
+<tr><th scope="row">Who will lead?</th><td>How can I support the church?</td></tr>
+<tr><th scope="row">Who will do the work?</th><td>What work can I faithfully do?</td></tr>
+<tr><th scope="row">Who will make the sacrifice?</th><td>What am I willing to sacrifice?</td></tr>
+<tr><th scope="row">Who will commit?</th><td>Am I willing to commit?</td></tr>
+<tr><th scope="row">What will happen to our church?</th><td>How can we remain faithful to Christ?</td></tr>
+</tbody></table>
+<p>This is not the time to compete for positions, blame others, or hastily appoint someone who does not meet the biblical qualifications of pastoral leadership.</p>
+<p>This is a time to pray, unite, mature, serve, and seek God&#x27;s direction through Scripture.</p>
+<p>We must continue our worship, prayer meetings, Bible studies, evangelism, fellowship, and care for one another while prayerfully seeking qualified pastoral leadership.</p>
+<p>We may not be able to do everything that our pastor once did, but each of us can faithfully do something.</p>
+<p><strong>The church needs more than members who are concerned about the work. It needs members who are willing to participate in the work.</strong></p>
+<p>Our commitment should not be motivated merely by guilt, pressure, or loyalty to a departed person.</p>
+<p>It should flow from our love for Jesus Christ and gratitude for His saving grace.</p>
+</section>
+<section class="sermon-section" id="original-conclusion" tabindex="-1" aria-labelledby="original-conclusion-heading">
+<header class="section-heading"><h2 id="original-conclusion-heading">CONCLUSION</h2>
+<p class="subtitle">The God Who Tests Is the God Who Provides</p>
+</header>
+<p>Genesis 22 begins with a test, but it does not end there.</p>
+<p>Abraham began his journey without seeing the provision of God.</p>
+<p>Yet later, in Genesis 22:14, Abraham called the place Jehovahjireh.</p>
+<p>God had provided a ram to be offered in the place of Isaac.</p>
+<p>This points us toward an even greater provision—the Lord Jesus Christ.</p>
+<figure><figcaption class="scripture-title"><strong>Romans 8:32</strong></figcaption><blockquote>
+<p>He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things?</p>
+</blockquote></figure>
+<p>Isaac was spared because God provided a substitute.</p>
+<p>Jesus Christ willingly gave Himself as the substitute for sinners.</p>
+<p>The greatest demonstration of God&#x27;s faithfulness is not that He protects us from every earthly loss, but that He has given His own Son for our eternal redemption.</p>
+<p>Therefore, even when we experience painful circumstances, we have an unchanging foundation for our faith.</p>
+<p>The death of our pastor is a painful chapter in the life of our congregation. We do not know exactly what the next chapter will look like.</p>
+<p>But we know that Christ is still the Head of His church.</p>
+<p>His Word is still sufficient.</p>
+<p>His grace is still available.</p>
+<p>His Gospel is still powerful.</p>
+<p>His promises are still trustworthy.</p>
+<p>Let us remember our three responses from Genesis 22:1–3.</p>
+<h3><strong>01</strong>. <strong>FAITH MUST BE TESTED</strong></h3>
+<p>Trust God&#x27;s purpose even when you cannot understand His plan.</p>
+<p><em>Lord, here I am.</em></p>
+<h3><strong>02</strong>. <strong>FAITH MUST SURRENDER</strong></h3>
+<p>Love the Giver more than the gift.</p>
+<p><em>Lord, Thou art still sufficient.</em></p>
+<h3><strong>03</strong>. <strong>FAITH MUST OBEY</strong></h3>
+<p>Continue God&#x27;s work even when the future is uncertain.</p>
+<p><em>Lord, help me remain faithful.</em></p>
+<p>Brethren, our pastor&#x27;s earthly course has ended, but ours has not.</p>
+<p>We cannot change what has happened, but by God&#x27;s grace, we can determine how we respond.</p>
+<p>Let us turn our sorrow into deeper dependence upon God, our uncertainty into prayer, and our gratitude into faithful service.</p>
+<p><strong>Let us honor the past, trust God in the present, and commit ourselves to His work in the future.</strong></p>
+</section>
+<section class="sermon-section" id="original-closing" tabindex="-1" aria-labelledby="original-closing-heading">
+<header class="section-heading"><h2 id="original-closing-heading">IN CLOSING,</h2>
+</header>
+<p class="reflection"><strong>Now that God has allowed someone so precious to us to be taken away, are we willing to surrender our fears, comforts, and personal ambitions, and offer ourselves to the Lord in faithful service, saying with Abraham, “Behold, here I am”?</strong></p>
+</section>
+</article>
+</main>
+<script>
+  const root = document.documentElement;
+  const toolbar = document.querySelector('.toolbar');
+  const editions = [...document.querySelectorAll('article')];
+  const links = [...document.querySelectorAll('[data-version]')];
+  const jump = document.querySelector('#jump');
+  const smaller = document.querySelector('#smaller');
+  const larger = document.querySelector('#larger');
+  const theme = document.querySelector('#theme');
+  const darkPreference = matchMedia('(prefers-color-scheme: dark)');
+
+  function preference(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem('sermon-' + key);
+      localStorage.setItem('sermon-' + key, value);
+    } catch {
+      // Some browsers restrict storage for local files.
+    }
+  }
+
+  let activeVersion = 'v2';
+  let size = Math.min(8, Math.max(0, Number(preference('size') ?? 2) || 0));
+  const savedTheme = preference('theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+
+  function syncSize() {
+    root.style.setProperty('--script-size', (1 + size * .125) + 'rem');
+    smaller.disabled = size === 0;
+    larger.disabled = size === 8;
+  }
+
+  function changeSize(step) {
+    size += step;
+    preference('size', size);
+    syncSize();
+  }
+
+  function syncTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : darkPreference.matches;
+    theme.setAttribute('aria-pressed', String(dark));
+  }
+
+  function syncRoute(moveFocus = false) {
+    const hash = location.hash.slice(1);
+    activeVersion = hash === 'original' || hash.startsWith('original-') ? 'original' : 'v2';
+    for (const article of editions) article.hidden = article.id !== activeVersion;
+    for (const link of links) {
+      if (link.dataset.version === activeVersion) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    jump.value = hash.startsWith(activeVersion + '-') ? hash.slice(activeVersion.length + 1) : '';
+    const target = document.getElementById(hash);
+    if (!target) return;
+    target.scrollIntoView();
+    if (moveFocus) target.focus({ preventScroll: true });
+  }
+
+  smaller.addEventListener('click', () => changeSize(-1));
+  larger.addEventListener('click', () => changeSize(1));
+  theme.addEventListener('click', () => {
+    root.dataset.theme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    preference('theme', root.dataset.theme);
+    syncTheme();
+  });
+  darkPreference.addEventListener('change', syncTheme);
+  jump.addEventListener('change', () => {
+    if (!jump.value) return;
+    const target = activeVersion + '-' + jump.value;
+    if (location.hash === '#' + target) syncRoute(true);
+    else location.hash = target;
+  });
+  addEventListener('hashchange', () => syncRoute(true));
+
+  document.querySelector('.controls').hidden = false;
+  document.querySelector('.jump').hidden = false;
+  const measureToolbar = () => root.style.setProperty('--toolbar-height', toolbar.offsetHeight + 'px');
+  new ResizeObserver(measureToolbar).observe(toolbar);
+  measureToolbar();
+  syncTheme();
+  syncSize();
+  syncRoute();
+</script>
+</body>
+</html>
