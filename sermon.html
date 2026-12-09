@@ -56,7 +56,7 @@
     margin: auto;
   }
   .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-  button, select {
+  button, select, .pdf-download {
     min-height: 44px;
     border-radius: .4rem;
     padding: .42rem .65rem;
@@ -65,6 +65,7 @@
     background: var(--paper);
     font: 600 .875rem/1.25 system-ui, sans-serif;
   }
+  .pdf-download { display: inline-flex; align-items: center; text-decoration: none; }
   button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel); }
   button, select { cursor: pointer; }
   button { min-width: 44px; }
@@ -118,11 +119,24 @@
     .timing dd { text-align: start; color: var(--muted); }
   }
   @media print {
+    :root, :root[data-theme], :root:not([data-theme]) {
+      color-scheme: light;
+      --paper: #fff;
+      --panel: #f1e9dd;
+      --ink: #28231e;
+      --muted: #5f554a;
+      --accent: #793e2c;
+      --line: #d8cbbb;
+    }
     .toolbar, .outline, .skip { display: none !important; }
     main { max-width: none; padding: 0; }
-    article { font-size: 12pt; }
+    @page { size: letter; margin: .6in; @bottom-center { content: counter(page); font: 9pt system-ui, sans-serif; } }
+    article { font-size: 12pt; line-height: 1.45; }
+    .hero { padding: 0 0 1rem; }
+    .sermon-section { padding-top: 1.25rem; }
+    .sermon-section + .sermon-section { margin-top: 1.25rem; }
     h1, h2, h3, h4 { break-after: avoid; }
-    figure, tr { break-inside: avoid; }
+    details, figure, table, .section-heading, .reflection, #v2-closing { break-inside: avoid; }
   }
 </style>
 </head>
@@ -147,6 +161,7 @@
         <option value="closing">Closing reflection</option>
       </select>
     </label>
+    <a class="pdf-download" href="when-god-asks-us-to-let-go.pdf" download>Download PDF</a>
   </div>
 </header>
 <main id="sermon" tabindex="-1">
